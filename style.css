@@ -1,0 +1,211 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #160c28;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Header & Navigation */
+.header-container {
+    padding: 10px 100px;
+    background: rgba(20, 10, 38, 0);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-container p span {
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    background: linear-gradient(90deg, #7700ff, #dd00ff, #00ffd5, #00a2ff, #3300ff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: move-bg 8s linear infinite;
+}
+
+nav {
+    display: flex;
+    padding: 30px 0 0 0;
+}
+
+nav ul {
+    display: flex;
+    gap: 10px;
+    padding: 8px 20px;
+    list-style: none;
+    background: rgba(27, 27, 27, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(70, 70, 70, 0.25);
+    border-radius: 50px;
+    align-items: center;
+    overflow: hidden;
+}
+
+nav a {
+    position: relative;
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    min-width: 80px;
+    transition: all 0.3s ease;
+}
+
+nav a i {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(15px); 
+    font-size: 24px;
+    transition: all 0.3s ease;
+    background: linear-gradient(90deg, #8400ff, #00ffcc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;   
+}
+
+nav a:hover span { opacity: 0; transform: scale(0.9); }
+nav a:hover i { opacity: 1; transform: translateY(0); }
+
+/* Intro Section */
+.intro {
+    padding: 10px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* The Centering Fix is here */
+.text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers block elements horizontally */
+    text-align: center;    /* Centers text inside the blocks */
+}
+
+.text-container h1 {
+    padding: 0 0 5px 0;
+    font-size: 64px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(90deg, #7700ff, #dd00ff, #00ffd5, #00a2ff, #3300ff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: move-bg 8s linear infinite;
+}
+
+/* Centering the Typing Box */
+.text-container h2 {
+    font-size: 32px;
+    font-weight: lighter;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #fff;
+    width: 0;
+    margin: 0 auto; /* Forces the box to center even with changing width */
+    animation: typing 3.5s steps(30, end) infinite alternate, blink 0.50s step-end infinite;
+}
+
+.text-container p {
+    padding: 15px 0 0 0;
+    max-width: 600px;
+}
+
+/* Animations */
+@keyframes move-bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; } /* Animates to the full width of the text */
+}
+
+@keyframes blink {
+    from, to { border-color: transparent;}
+    50% { border-color: #fff; }
+}
+
+/* Buttons and Skills */
+.contactme-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(60, 60, 60, 0.25);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(70, 70, 70, 0.25);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    margin-top: 20px;
+}
+
+.contactme-btn:hover {
+    background: linear-gradient(90deg, #7700ff, #dd00ff, #00ffd5, #00a2ff, #3300ff);
+    background-size: 400% 400%;
+    transform: translateY(-3px);
+    border-color: transparent;
+    box-shadow: 0 8px 10px rgba(119, 0, 255, 0.3);
+    animation: move-bg 4s linear infinite;
+}
+
+/* Background Elements */
+.bg-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+}
+
+.shape {
+    border-radius: 50%;
+    width: 100vh;
+    height: 100vh;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background-color: #fff;
+    transform: scale(0.6);
+    filter: blur(150px);
+    opacity: 0.7;
+}
+
+.shape1 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    background: conic-gradient(from 0deg, #450693, #8C00FF, #FF3F7F, #00ff80);
+    animation: spinShape 8s linear infinite;
+}
+
+@keyframes spinShape {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
